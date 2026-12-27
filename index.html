@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بطاقتي | مولّد بطاقات التهنئة</title>
+<meta name="claude:search" content="مولّد بطاقات تهنئة بالعربية. تختار المناسبة واللون وتكتب اسمك ثم تحفظ البطاقة كصورة.">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f1;--fg:#12302b;--box:#fff;--line:#b9cbc6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1f1c;--fg:#e8f1ee;--box:#182e2a;--line:#36544d;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1f1c;--fg:#e8f1ee;--box:#182e2a;--line:#36544d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Tajawal,Tahoma,sans-serif}
+main{max-width:420px;margin:auto;padding:16px;display:grid;gap:12px}
+h1{font-family:"Aref Ruqaa",serif;margin:0;font-size:2rem}
+label{display:grid;gap:4px;font-weight:700}
+input,select{font:inherit;font-size:1rem;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--box);color:var(--fg);width:100%}
+input[type=color]{height:46px;padding:4px}
+img{width:100%;border-radius:12px}
+p{margin:0;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<h1>بطاقتي</h1>
+<label>المناسبة<select id="o">
+<option>سنة جديدة سعيدة|أتمنى لك عامًا مليئًا بالخير</option>
+<option>رمضان كريم|تقبّل الله صيامكم وقيامكم</option>
+<option>عيد فطر مبارك|كل عام وأنتم بخير</option>
+<option>عيد أضحى مبارك|تقبّل الله منا ومنكم</option>
+<option>عيد ميلاد سعيد|عمر مديد مليء بالفرح</option>
+<option>مبروك النجاح|ومنها للأعلى دائمًا</option>
+</select></label>
+<label>اسمك<input id="n" maxlength="30" placeholder="اكتب اسمك هنا"></label>
+<label>لون البطاقة<input id="c" type="color" value="#0f4c43"></label>
+<img id="out" alt="بطاقة التهنئة">
+<p>لحفظ البطاقة: اضغط مطوّلًا على الصورة.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const v=document.createElement('canvas');v.width=1080;v.height=1350;
+const x=v.getContext('2d');
+[...$('o').options].forEach(o=>{o.value=o.text;o.text=o.text.split('|')[0]});
+function text(t,y,size,font){x.font=`700 ${size}px ${font}`;x.fillText(t,540,y,880)}
+function draw(){
+const [title,sub]=$('o').value.split('|'),c=$('c').value;
+const [r,g,b]=[1,3,5].map(i=>parseInt(c.substr(i,2),16));
+const light=r*.299+g*.587+b*.114>150,ink=light?'#1b1b1b':'#fff6dc';
+x.fillStyle=c;x.fillRect(0,0,1080,1350);
+x.strokeStyle=x.fillStyle=ink;x.lineWidth=6;
+x.beginPath();x.moveTo(70,1280);x.lineTo(70,520);
+x.bezierCurveTo(70,250,380,230,540,70);
+x.bezierCurveTo(700,230,1010,250,1010,520);
+x.lineTo(1010,1280);x.closePath();x.stroke();
+x.textAlign='center';x.direction='rtl';
+text('✦',370,90,'serif');
+text(title,640,130,'"Aref Ruqaa", serif');
+text(sub,810,54,'Tajawal, sans-serif');
+const n=$('n').value.trim();
+if(n){text('مع تحيات',1060,42,'Tajawal, sans-serif');text(n,1170,88,'"Aref Ruqaa", serif')}
+$('out').src=v.toDataURL('image/png');
+}
+['o','n','c'].forEach(i=>$(i).addEventListener('input',draw));
+draw();
+Promise.all([document.fonts.load('700 100px "Aref Ruqaa"','مبروك'),document.fonts.load('700 50px Tajawal','مبروك')]).then(draw,draw);
+</script>
+</body>
+</html>
